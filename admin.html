@@ -1,0 +1,211 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>BADSON.US — Admin</title>
+  <style>
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      background: #f4f3ef;
+      color: #171715;
+      font-family: Arial, sans-serif;
+    }
+
+    .layout { display: flex; min-height: 100vh; }
+
+    aside {
+      width: 240px;
+      padding: 35px 25px;
+      border-right: 1px solid #d9d8d1;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .logo {
+      font-size: 21px;
+      font-weight: bold;
+      letter-spacing: -1.5px;
+    }
+
+    .sub {
+      color: #888;
+      font-size: 10px;
+      letter-spacing: 2px;
+      margin-top: 5px;
+    }
+
+    nav { margin-top: 65px; }
+
+    nav button {
+      display: block;
+      width: 100%;
+      padding: 13px 0;
+      border: 0;
+      background: none;
+      text-align: left;
+      font-size: 14px;
+      color: #777;
+      cursor: pointer;
+    }
+
+    nav button.active { color: #171715; font-weight: bold; }
+
+    main { flex: 1; padding: 45px 6%; }
+
+    header {
+      display: flex;
+      justify-content: space-between;
+      border-bottom: 1px solid #d9d8d1;
+      padding-bottom: 25px;
+      font-size: 11px;
+      letter-spacing: 1.5px;
+    }
+
+    h1 {
+      font-size: clamp(36px, 6vw, 65px);
+      letter-spacing: -4px;
+      font-weight: 500;
+      margin: 45px 0 10px;
+    }
+
+    .muted { color: #888; font-size: 13px; }
+
+    .panel {
+      margin-top: 45px;
+      padding: 30px;
+      border: 1px solid #d9d8d1;
+      background: #eeede8;
+    }
+
+    .panel h2 { font-size: 19px; font-weight: 500; }
+
+    .notice {
+      margin-top: 25px;
+      padding: 15px;
+      background: #e7e5dc;
+      color: #555;
+      font-size: 12px;
+      line-height: 1.6;
+    }
+
+    .view { display: none; }
+    .view.active { display: block; }
+
+    a { color: inherit; }
+
+    @media (max-width: 650px) {
+      .layout { display: block; }
+      aside { width: 100%; border-right: 0; border-bottom: 1px solid #ddd; }
+      nav { margin-top: 25px; display: flex; flex-wrap: wrap; gap: 8px 20px; }
+      nav button { width: auto; }
+      main { padding: 30px 22px; }
+    }
+  </style>
+</head>
+
+<body>
+<div class="layout">
+
+  <aside>
+    <div class="logo">BADSON.US</div>
+    <div class="sub">ARCHIVE ADMINISTRATION</div>
+
+    <nav>
+      <button class="active" data-view="dashboard">Dashboard</button>
+      <button data-view="collections">Collections</button>
+      <button data-view="images">Image Library</button>
+      <button data-view="misc">Miscellaneous</button>
+      <button data-view="appearance">Appearance</button>
+      <button data-view="settings">Settings</button>
+    </nav>
+  </aside>
+
+  <main>
+    <header>
+      <span>BADSON.US ARCHIVE</span>
+      <a href="index.html">VIEW WEBSITE ↗</a>
+    </header>
+
+    <section class="view active" id="dashboard">
+      <p class="muted">ADMINISTRATION / OVERVIEW</p>
+      <h1>Dashboard.</h1>
+      <p class="muted">Manage your fashion archive from one place.</p>
+
+      <div class="panel">
+        <h2>Welcome to your archive.</h2>
+        <p class="muted">Your administration workspace is ready for development.</p>
+      </div>
+    </section>
+
+    <section class="view" id="collections">
+      <p class="muted">CONTENT MANAGEMENT</p>
+      <h1>Collections.</h1>
+      <div class="panel">
+        <h2>Collection Manager</h2>
+        <p class="muted">Create and organize your fashion collections. Editing tools are coming next.</p>
+      </div>
+    </section>
+
+    <section class="view" id="images">
+      <p class="muted">MEDIA MANAGEMENT</p>
+      <h1>Image Library.</h1>
+      <div class="panel">
+        <h2>Your photographs</h2>
+        <p class="muted">Your uploaded photographs will be managed here.</p>
+      </div>
+    </section>
+
+    <section class="view" id="misc">
+      <p class="muted">CONTENT MANAGEMENT</p>
+      <h1>Miscellaneous.</h1>
+      <div class="panel">
+        <h2>Archive items</h2>
+        <p class="muted">Manage individual references and miscellaneous entries here.</p>
+      </div>
+    </section>
+
+    <section class="view" id="appearance">
+      <p class="muted">DESIGN CONTROLS</p>
+      <h1>Appearance.</h1>
+      <div class="panel">
+        <h2>Website design</h2>
+        <p class="muted">Typography, colors, spacing, and layout controls will be added here.</p>
+      </div>
+    </section>
+
+    <section class="view" id="settings">
+      <p class="muted">SITE CONFIGURATION</p>
+      <h1>Settings.</h1>
+      <div class="panel">
+        <h2>Website settings</h2>
+        <p class="muted">Publishing and repository connection tools will be added here.</p>
+      </div>
+    </section>
+
+    <div class="notice">
+      This is the first admin interface draft. It is not password-protected,
+      and changes are not yet saved or published to the public website.
+    </div>
+  </main>
+</div>
+
+<script>
+  const buttons = document.querySelectorAll("nav button");
+  const views = document.querySelectorAll(".view");
+
+  buttons.forEach(button => {
+    button.addEventListener("click", () => {
+      buttons.forEach(item => item.classList.remove("active"));
+      views.forEach(view => view.classList.remove("active"));
+
+      button.classList.add("active");
+      document.getElementById(button.dataset.view).classList.add("active");
+    });
+  });
+</script>
+</body>
+</html>
