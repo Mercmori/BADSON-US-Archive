@@ -2,210 +2,315 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>BADSON.US — Admin</title>
-  <style>
-    * { box-sizing: border-box; }
-
-    body {
-      margin: 0;
-      background: #f4f3ef;
-      color: #171715;
-      font-family: Arial, sans-serif;
-    }
-
-    .layout { display: flex; min-height: 100vh; }
-
-    aside {
-      width: 240px;
-      padding: 35px 25px;
-      border-right: 1px solid #d9d8d1;
-      display: flex;
-      flex-direction: column;
-    }
-
-    .logo {
-      font-size: 21px;
-      font-weight: bold;
-      letter-spacing: -1.5px;
-    }
-
-    .sub {
-      color: #888;
-      font-size: 10px;
-      letter-spacing: 2px;
-      margin-top: 5px;
-    }
-
-    nav { margin-top: 65px; }
-
-    nav button {
-      display: block;
-      width: 100%;
-      padding: 13px 0;
-      border: 0;
-      background: none;
-      text-align: left;
-      font-size: 14px;
-      color: #777;
-      cursor: pointer;
-    }
-
-    nav button.active { color: #171715; font-weight: bold; }
-
-    main { flex: 1; padding: 45px 6%; }
-
-    header {
-      display: flex;
-      justify-content: space-between;
-      border-bottom: 1px solid #d9d8d1;
-      padding-bottom: 25px;
-      font-size: 11px;
-      letter-spacing: 1.5px;
-    }
-
-    h1 {
-      font-size: clamp(36px, 6vw, 65px);
-      letter-spacing: -4px;
-      font-weight: 500;
-      margin: 45px 0 10px;
-    }
-
-    .muted { color: #888; font-size: 13px; }
-
-    .panel {
-      margin-top: 45px;
-      padding: 30px;
-      border: 1px solid #d9d8d1;
-      background: #eeede8;
-    }
-
-    .panel h2 { font-size: 19px; font-weight: 500; }
-
-    .notice {
-      margin-top: 25px;
-      padding: 15px;
-      background: #e7e5dc;
-      color: #555;
-      font-size: 12px;
-      line-height: 1.6;
-    }
-
-    .view { display: none; }
-    .view.active { display: block; }
-
-    a { color: inherit; }
-
-    @media (max-width: 650px) {
-      .layout { display: block; }
-      aside { width: 100%; border-right: 0; border-bottom: 1px solid #ddd; }
-      nav { margin-top: 25px; display: flex; flex-wrap: wrap; gap: 8px 20px; }
-      nav button { width: auto; }
-      main { padding: 30px 22px; }
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BADSON.US — Admin</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f4f3ef;color:#171715;font-family:Arial,sans-serif}
+.layout{display:flex;min-height:100vh}
+aside{width:240px;padding:35px 25px;border-right:1px solid #d9d8d1;display:flex;flex-direction:column}
+.logo{font-size:21px;font-weight:bold;letter-spacing:-1.5px}
+.sub{color:#888;font-size:10px;letter-spacing:2px;margin-top:5px}
+nav{margin-top:65px}
+nav button{display:block;width:100%;padding:13px 0;border:0;background:none;text-align:left;font-size:14px;color:#777;cursor:pointer}
+nav button.active{color:#171715;font-weight:bold}
+main{flex:1;padding:45px 6%;min-width:0}
+header{display:flex;justify-content:space-between;border-bottom:1px solid #d9d8d1;padding-bottom:25px;font-size:11px;letter-spacing:1.5px}
+h1{font-size:clamp(36px,6vw,65px);letter-spacing:-4px;font-weight:500;margin:45px 0 10px}
+.muted{color:#888;font-size:13px}
+.view{display:none}
+.view.active{display:block}
+.panel{margin-top:35px;padding:25px;border:1px solid #d9d8d1;background:#eeede8}
+.panel h2{font-size:19px;font-weight:500;margin-top:0}
+a{color:inherit}
+label{display:block;font-size:12px;margin:20px 0 7px}
+input,textarea{width:100%;padding:12px;border:1px solid #ccc;background:#f9f8f5;font:inherit;font-size:13px}
+textarea{min-height:90px;resize:vertical}
+.primary,.secondary,.delete{padding:12px 17px;border:1px solid #171715;background:#171715;color:white;cursor:pointer;font-size:12px;margin-top:18px}
+.secondary{background:transparent;color:#171715}
+.delete{background:transparent;color:#a33;border-color:#a33;margin-top:8px}
+.collection{padding:20px 0;border-bottom:1px solid #d9d8d1;display:flex;gap:18px;align-items:center}
+.collection img{width:90px;height:110px;object-fit:cover;background:#ddd}
+.collection-info{flex:1;min-width:0}
+.collection-info h3{margin:0 0 7px;font-size:16px}
+.collection-info p{font-size:12px;color:#777;margin:0}
+.collection-actions{display:flex;gap:8px;flex-wrap:wrap}
+.collection-actions button{padding:8px 10px;font-size:11px;cursor:pointer}
+.empty{padding:35px 0;color:#888;font-size:12px}
+.notice{margin-top:25px;padding:15px;background:#e7e5dc;color:#555;font-size:12px;line-height:1.6}
+.status{font-size:12px;color:#496c4b;margin-top:12px}
+@media(max-width:650px){
+.layout{display:block}
+aside{width:100%;border-right:0;border-bottom:1px solid #ddd}
+nav{margin-top:25px;display:flex;flex-wrap:wrap;gap:8px 20px}
+nav button{width:auto}
+main{padding:30px 22px}
+.collection{align-items:flex-start;flex-wrap:wrap}
+}
+</style>
 </head>
-
 <body>
 <div class="layout">
+<aside>
+<div class="logo">BADSON.US</div>
+<div class="sub">ARCHIVE ADMINISTRATION</div>
+<nav>
+<button class="active" data-view="dashboard">Dashboard</button>
+<button data-view="collections">Collections</button>
+<button data-view="images">Image Library</button>
+<button data-view="misc">Miscellaneous</button>
+<button data-view="appearance">Appearance</button>
+<button data-view="settings">Settings</button>
+</nav>
+</aside>
 
-  <aside>
-    <div class="logo">BADSON.US</div>
-    <div class="sub">ARCHIVE ADMINISTRATION</div>
+<main>
+<header>
+<span>BADSON.US ARCHIVE</span>
+<a href="index.html">VIEW WEBSITE ↗</a>
+</header>
 
-    <nav>
-      <button class="active" data-view="dashboard">Dashboard</button>
-      <button data-view="collections">Collections</button>
-      <button data-view="images">Image Library</button>
-      <button data-view="misc">Miscellaneous</button>
-      <button data-view="appearance">Appearance</button>
-      <button data-view="settings">Settings</button>
-    </nav>
-  </aside>
+<section class="view active" id="dashboard">
+<p class="muted">ADMINISTRATION / OVERVIEW</p>
+<h1>Dashboard.</h1>
+<p class="muted">Manage your fashion archive from one place.</p>
+<div class="panel">
+<h2>Welcome to your archive.</h2>
+<p class="muted">Your administration workspace is ready.</p>
+</div>
+</section>
 
-  <main>
-    <header>
-      <span>BADSON.US ARCHIVE</span>
-      <a href="index.html">VIEW WEBSITE ↗</a>
-    </header>
+<section class="view" id="collections">
+<p class="muted">CONTENT MANAGEMENT</p>
+<h1>Collections.</h1>
+<p class="muted">Create and organize your fashion collections.</p>
 
-    <section class="view active" id="dashboard">
-      <p class="muted">ADMINISTRATION / OVERVIEW</p>
-      <h1>Dashboard.</h1>
-      <p class="muted">Manage your fashion archive from one place.</p>
+<div class="panel">
+<h2 id="form-heading">Add a collection</h2>
+<form id="collection-form">
+<input type="hidden" id="edit-id">
 
-      <div class="panel">
-        <h2>Welcome to your archive.</h2>
-        <p class="muted">Your administration workspace is ready for development.</p>
-      </div>
-    </section>
+<label for="collection-name">Collection name</label>
+<input id="collection-name" required placeholder="e.g. Autumn / Winter 2026">
 
-    <section class="view" id="collections">
-      <p class="muted">CONTENT MANAGEMENT</p>
-      <h1>Collections.</h1>
-      <div class="panel">
-        <h2>Collection Manager</h2>
-        <p class="muted">Create and organize your fashion collections. Editing tools are coming next.</p>
-      </div>
-    </section>
+<label for="collection-year">Season or year</label>
+<input id="collection-year" placeholder="e.g. AW26">
 
-    <section class="view" id="images">
-      <p class="muted">MEDIA MANAGEMENT</p>
-      <h1>Image Library.</h1>
-      <div class="panel">
-        <h2>Your photographs</h2>
-        <p class="muted">Your uploaded photographs will be managed here.</p>
-      </div>
-    </section>
+<label for="collection-description">Description</label>
+<textarea id="collection-description" placeholder="Write a short description..."></textarea>
 
-    <section class="view" id="misc">
-      <p class="muted">CONTENT MANAGEMENT</p>
-      <h1>Miscellaneous.</h1>
-      <div class="panel">
-        <h2>Archive items</h2>
-        <p class="muted">Manage individual references and miscellaneous entries here.</p>
-      </div>
-    </section>
+<label for="collection-image">Cover photograph</label>
+<input id="collection-image" type="file" accept="image/*">
 
-    <section class="view" id="appearance">
-      <p class="muted">DESIGN CONTROLS</p>
-      <h1>Appearance.</h1>
-      <div class="panel">
-        <h2>Website design</h2>
-        <p class="muted">Typography, colors, spacing, and layout controls will be added here.</p>
-      </div>
-    </section>
+<button class="primary" type="submit" id="save-button">ADD COLLECTION</button>
+<button class="secondary" type="button" id="cancel-edit" hidden>CANCEL EDIT</button>
+<p class="status" id="form-status" aria-live="polite"></p>
+</form>
+</div>
 
-    <section class="view" id="settings">
-      <p class="muted">SITE CONFIGURATION</p>
-      <h1>Settings.</h1>
-      <div class="panel">
-        <h2>Website settings</h2>
-        <p class="muted">Publishing and repository connection tools will be added here.</p>
-      </div>
-    </section>
+<div class="panel">
+<h2>Your collections</h2>
+<div id="collection-list"></div>
+</div>
+</section>
 
-    <div class="notice">
-      This is the first admin interface draft. It is not password-protected,
-      and changes are not yet saved or published to the public website.
-    </div>
-  </main>
+<section class="view" id="images">
+<p class="muted">MEDIA MANAGEMENT</p>
+<h1>Image Library.</h1>
+<div class="panel">
+<h2>Your photographs</h2>
+<p class="muted">The image library will be developed after the collection manager.</p>
+</div>
+</section>
+
+<section class="view" id="misc">
+<p class="muted">CONTENT MANAGEMENT</p>
+<h1>Miscellaneous.</h1>
+<div class="panel"><p class="muted">Individual archive items will be added here later.</p></div>
+</section>
+
+<section class="view" id="appearance">
+<p class="muted">DESIGN CONTROLS</p>
+<h1>Appearance.</h1>
+<div class="panel"><p class="muted">Typography, colors, spacing, and layout controls will be added here later.</p></div>
+</section>
+
+<section class="view" id="settings">
+<p class="muted">SITE CONFIGURATION</p>
+<h1>Settings.</h1>
+<div class="panel"><p class="muted">Publishing and repository connection tools will be added here later.</p></div>
+</section>
+
+<div class="notice">
+This is an early admin version. Collections are currently saved in this browser only. They do not yet appear on the public website or sync to GitHub.
+</div>
+</main>
 </div>
 
 <script>
-  const buttons = document.querySelectorAll("nav button");
-  const views = document.querySelectorAll(".view");
+const buttons = document.querySelectorAll("nav button");
+const views = document.querySelectorAll(".view");
 
-  buttons.forEach(button => {
-    button.addEventListener("click", () => {
-      buttons.forEach(item => item.classList.remove("active"));
-      views.forEach(view => view.classList.remove("active"));
-
-      button.classList.add("active");
-      document.getElementById(button.dataset.view).classList.add("active");
-    });
+buttons.forEach(button => {
+  button.addEventListener("click", () => {
+    buttons.forEach(item => item.classList.remove("active"));
+    views.forEach(view => view.classList.remove("active"));
+    button.classList.add("active");
+    document.getElementById(button.dataset.view).classList.add("active");
   });
+});
+
+const STORAGE_KEY = "badsonArchiveCollections";
+const form = document.getElementById("collection-form");
+const list = document.getElementById("collection-list");
+const nameInput = document.getElementById("collection-name");
+const yearInput = document.getElementById("collection-year");
+const descriptionInput = document.getElementById("collection-description");
+const imageInput = document.getElementById("collection-image");
+const editIdInput = document.getElementById("edit-id");
+const statusMessage = document.getElementById("form-status");
+
+let collections = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
+
+function saveCollections() {
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(collections));
+}
+
+function renderCollections() {
+  list.innerHTML = "";
+
+  if (collections.length === 0) {
+    list.innerHTML = '<div class="empty">NO COLLECTIONS ADDED YET.</div>';
+    return;
+  }
+
+  collections.forEach(collection => {
+    const item = document.createElement("div");
+    item.className = "collection";
+
+    if (collection.image) {
+      const img = document.createElement("img");
+      img.src = collection.image;
+      img.alt = collection.name + " cover";
+      item.appendChild(img);
+    }
+
+    const info = document.createElement("div");
+    info.className = "collection-info";
+
+    const title = document.createElement("h3");
+    title.textContent = collection.name;
+
+    const year = document.createElement("p");
+    year.textContent = collection.year || "No season or year";
+
+    const description = document.createElement("p");
+    description.textContent = collection.description || "";
+
+    info.append(title, year, description);
+
+    const actions = document.createElement("div");
+    actions.className = "collection-actions";
+
+    const edit = document.createElement("button");
+    edit.textContent = "EDIT";
+    edit.addEventListener("click", () => editCollection(collection.id));
+
+    const remove = document.createElement("button");
+    remove.textContent = "DELETE";
+    remove.addEventListener("click", () => deleteCollection(collection.id));
+
+    actions.append(edit, remove);
+    item.append(info, actions);
+    list.appendChild(item);
+  });
+}
+
+function resetForm() {
+  form.reset();
+  editIdInput.value = "";
+  document.getElementById("form-heading").textContent = "Add a collection";
+  document.getElementById("save-button").textContent = "ADD COLLECTION";
+  document.getElementById("cancel-edit").hidden = true;
+}
+
+function editCollection(id) {
+  const collection = collections.find(item => item.id === id);
+  if (!collection) return;
+
+  editIdInput.value = collection.id;
+  nameInput.value = collection.name;
+  yearInput.value = collection.year;
+  descriptionInput.value = collection.description;
+
+  document.getElementById("form-heading").textContent = "Edit collection";
+  document.getElementById("save-button").textContent = "SAVE CHANGES";
+  document.getElementById("cancel-edit").hidden = false;
+
+  window.scrollTo({top: 0, behavior: "smooth"});
+}
+
+function deleteCollection(id) {
+  if (!confirm("Delete this collection?")) return;
+
+  collections = collections.filter(item => item.id !== id);
+  saveCollections();
+  renderCollections();
+  statusMessage.textContent = "Collection deleted.";
+}
+
+document.getElementById("cancel-edit").addEventListener("click", resetForm);
+
+form.addEventListener("submit", async event => {
+  event.preventDefault();
+
+  const existing = collections.find(item => item.id === editIdInput.value);
+  let image = existing ? existing.image : "";
+
+  const file = imageInput.files[0];
+
+  if (file) {
+    if (!file.type.startsWith("image/")) {
+      statusMessage.textContent = "Please choose an image file.";
+      return;
+    }
+
+    if (file.size > 2 * 1024 * 1024) {
+      statusMessage.textContent = "Please use an image smaller than 2 MB for now.";
+      return;
+    }
+
+    image = await new Promise((resolve, reject) => {
+      const reader = new FileReader();
+      reader.onload = () => resolve(reader.result);
+      reader.onerror = reject;
+      reader.readAsDataURL(file);
+    });
+  }
+
+  const collection = {
+    id: existing ? existing.id : String(Date.now()),
+    name: nameInput.value.trim(),
+    year: yearInput.value.trim(),
+    description: descriptionInput.value.trim(),
+    image
+  };
+
+  if (existing) {
+    collections = collections.map(item => item.id === existing.id ? collection : item);
+    statusMessage.textContent = "Collection updated in this browser.";
+  } else {
+    collections.push(collection);
+    statusMessage.textContent = "Collection added in this browser.";
+  }
+
+  saveCollections();
+  renderCollections();
+  resetForm();
+});
+
+renderCollections();
 </script>
 </body>
 </html>
